@@ -1,0 +1,109 @@
+.switcher {
+  height: 35px;
+  width: 50%;
+
+  background-color: #ffffff;
+  color: #000000;
+
+  border: 1px solid #222222;
+}
+
+.regularBtn {
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+}
+
+.candidateBtn {
+  border-top-right-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
+.selected {
+  border: none;
+
+  background-color: #000000;
+  color: #eeeeee;
+}
+
+.numberPad {
+  display: flex;
+  justify-content: space-between;
+  flex-flow: row wrap;
+
+  user-select: none;
+}
+
+.delete,
+.numberContainer {
+  margin-top: 10px;
+
+  background-color: #ffffff;
+  color: #000000;
+
+  border: 1px solid #222222;
+  border-radius: 2px;
+
+  cursor: pointer;
+}
+
+.delete:active,
+.numberContainer:active {
+  background-color: #f2f2f2;
+}
+
+.delete {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 48px;
+}
+
+.numberContainer {
+  position: relative;
+
+  width: 72px;
+  height: 72px;
+}
+
+.number {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+
+  pointer-events: none;
+}
+
+.regular {
+  width: 100%;
+  height: 100%;
+  font-size: 32px;
+  line-height: 64px;
+}
+
+.candidate {
+  position: absolute;
+
+  width: 21.333px;
+  height: 21.333px;
+  line-height: 21.333px;
+}
+
+.row1 {
+  top: 21.333px;
+}
+
+.row2 {
+  top: 42.667px;
+}
+
+.col1 {
+  left: 21.333px;
+}
+
+.col2 {
+  left: 42.667px;
+}

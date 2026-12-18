@@ -1,0 +1,46 @@
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 70px;
+  width: 70px;
+  background-color: white;
+  outline: 1px solid #676767;
+}
+
+.box:hover {
+  background-color: #ffe966;
+}
+
+.box.confirmed {
+  background-color: #cccccc;
+}
+
+.box.confirmed:hover {
+  background-color: #ebdd8f;
+}
+
+.box.highlighted {
+  color: #064af1;
+}
+
+.box.selected {
+  background-color: #ffda00;
+}
+
+.box.confirmed.selected {
+  background-color: #ebd452;
+}
+
+.rm {
+  margin-right: 3.5px;
+}
+
+.bm {
+  margin-bottom: 3.5px;
+}
+
+.boxValue {
+  font-size: 42px;
+}

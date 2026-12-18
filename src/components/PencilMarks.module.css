@@ -1,0 +1,21 @@
+.pencilMarks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+.marking {
+  width: 23.333px;
+  height: 23.333px;
+
+  line-height: 23.333px;
+  opacity: 0;
+}
+
+.marked {
+  opacity: 1;
+}
+
+.highlighted {
+  color: #064af1;
+}

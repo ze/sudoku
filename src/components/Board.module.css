@@ -1,0 +1,15 @@
+.board {
+  display: flex;
+  flex-flow: row wrap;
+
+  height: 637px;
+  width: 637px;
+  background-color: #676767;
+  outline: 7px solid #222222;
+
+  user-select: none;
+}
+
+.solved {
+  outline-color: #5d9d33;
+}
