@@ -3,6 +3,18 @@
   justify-content: space-between;
   flex-direction: column;
 
-  height: 651px;
   width: 240px;
+}
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  .sidebar {
+    width: 100%;
+  }
+}
+
+/* stacked mode: full-width board above */
+@media (max-width: 899px) and (orientation: portrait) {
+  .sidebar {
+    width: min(calc(100% - 24px), 651px);
+  }
 }

@@ -7,25 +7,25 @@ import styles from "./Box.module.css";
 interface BoxProps {
   id: number;
   hasRM: boolean;
-  hasBM: boolean;
   isSelected: boolean;
   onSelect: (event: SelectEvent) => void;
   isConfirmed: boolean;
   marks: Set<number>;
   value?: number;
-  highlight?: number;
+  tint?: "peer" | "number" | "mark";
+  focus?: number;
 }
 
 const Box = ({
   id,
   hasRM,
-  hasBM,
   isSelected,
   onSelect,
   isConfirmed,
   value,
   marks,
-  highlight,
+  tint,
+  focus,
 }: BoxProps) => {
   const handleClick = (event: React.MouseEvent) => {
     if (event.shiftKey) {
@@ -35,20 +35,26 @@ const Box = ({
     }
   };
 
+  const i = Math.floor(id / 9);
+  const j = id % 9;
+
   const className = cx(
     styles.box,
-    isConfirmed && styles.confirmed,
     isSelected && styles.selected,
-    highlight !== undefined && value === highlight && styles.highlighted,
+    tint === "peer" && styles.related,
+    tint === "number" && styles.sameNumber,
+    tint === "mark" && styles.markRelated,
     hasRM && styles.rm,
-    hasBM && styles.bm,
+    i % 3 === 2 && i !== 8 && styles.bm,
+    i === 8 && styles.noBottom,
+    j === 8 && styles.noRight,
   );
 
   let boxRender;
   if (value) {
-    boxRender = <p className={styles.boxValue}>{value}</p>;
+    boxRender = <p className={cx(styles.boxValue, !isConfirmed && styles.userValue)}>{value}</p>;
   } else if (marks.size !== 0) {
-    boxRender = <PencilMarks marks={marks} highlight={highlight} />;
+    boxRender = <PencilMarks marks={marks} highlight={focus} />;
   }
 
   return (
@@ -59,20 +65,15 @@ const Box = ({
 };
 
 function areEqual(prev: Readonly<BoxProps>, next: Readonly<BoxProps>): boolean {
-  const { highlight } = prev;
-
-  const isHighlighted = (m: Set<number>, v: number | undefined) =>
-    highlight !== undefined && (v === highlight || m.has(highlight));
-
   return (
     prev.id === next.id &&
     prev.hasRM === next.hasRM &&
-    prev.hasBM === next.hasBM &&
     prev.isSelected === next.isSelected &&
     prev.isConfirmed === next.isConfirmed &&
     setEqual(prev.marks, next.marks) &&
     prev.value === next.value &&
-    isHighlighted(prev.marks, prev.value) === isHighlighted(next.marks, next.value)
+    prev.tint === next.tint &&
+    prev.focus === next.focus
   );
 }
 

@@ -1,0 +1,84 @@
+.header {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  padding: 12px 24px;
+
+  box-sizing: border-box;
+}
+
+.actions {
+  position: relative;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* narrow outer displays: wrap to a second line instead of clipping the button */
+.actions > * {
+  flex-shrink: 0;
+}
+
+/* chip grows to fill its row like the menu button */
+.actions > :last-child {
+  flex: 1 0 auto;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 12px;
+
+  white-space: nowrap;
+
+  background-color: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+}
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  .header {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* same span as the mode row / picker below, not the whole column */
+  .actions {
+    width: calc(78% + 12px);
+    justify-content: space-between;
+    /* "Extreme - 13:00" on narrow outer displays: wrap instead of clip */
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .actions > :first-child {
+    flex: 1 0 auto;
+  }
+}
+
+/* desktop: span the control column edge-to-edge for uniformity */
+@media (min-width: 1024px) {
+  .header {
+    padding: 0;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .actions > :first-child {
+    flex: 1 0 auto;
+  }
+}

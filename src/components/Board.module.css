@@ -1,15 +1,34 @@
 .board {
   display: flex;
-  flex-flow: row wrap;
+  flex-direction: column;
+  order: 1;
 
-  height: 637px;
-  width: 637px;
-  background-color: #676767;
-  outline: 7px solid #222222;
+  width: min(637px, 100vw - 24px);
+  container-type: inline-size;
+  border: 1.5px solid var(--frame);
+  border-radius: 10px;
+  overflow: hidden;
 
   user-select: none;
 }
 
+.row {
+  display: flex;
+}
+
 .solved {
-  outline-color: #5d9d33;
+  border-color: var(--frame-solved);
+}
+
+/* side-by-side mode: also cap by height (header row included) so short viewports stay scroll-free */
+@media (min-width: 900px), (orientation: landscape) {
+  .board {
+    width: min(637px, 100vw - 24px, 100vh - 83px);
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  .board {
+    grid-area: board;
+  }
 }

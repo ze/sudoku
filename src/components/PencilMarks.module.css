@@ -1,14 +1,22 @@
 .pencilMarks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+
+  width: 100%;
+  height: 100%;
 }
 
 .marking {
-  width: 23.333px;
-  height: 23.333px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  line-height: 23.333px;
+  width: 100%;
+  height: 100%;
+
+  font-size: 22.857cqw;
+  color: var(--mark);
   opacity: 0;
 }
 
@@ -17,5 +25,5 @@
 }
 
 .highlighted {
-  color: #064af1;
+  color: var(--mark-active);
 }

@@ -3,44 +3,62 @@
   justify-content: center;
   align-items: center;
 
-  height: 70px;
-  width: 70px;
-  background-color: white;
-  outline: 1px solid #676767;
-}
+  touch-action: manipulation;
 
-.box:hover {
-  background-color: #ffe966;
-}
+  flex: 1 1 0;
+  aspect-ratio: 1;
+  container-type: size;
+  background-color: var(--cell);
 
-.box.confirmed {
-  background-color: #cccccc;
-}
-
-.box.confirmed:hover {
-  background-color: #ebdd8f;
-}
-
-.box.highlighted {
-  color: #064af1;
-}
-
-.box.selected {
-  background-color: #ffda00;
-}
-
-.box.confirmed.selected {
-  background-color: #ebd452;
+  border-right: 1px solid var(--wall);
+  border-bottom: 1px solid var(--wall);
 }
 
 .rm {
-  margin-right: 3.5px;
+  border-right: 1.5px solid var(--frame);
 }
 
 .bm {
-  margin-bottom: 3.5px;
+  border-bottom: 1.5px solid var(--frame);
+}
+
+.noRight {
+  border-right: none;
+}
+
+.noBottom {
+  border-bottom: none;
+}
+
+.box:hover {
+  background-color: var(--cell-hover);
+}
+
+.box.related {
+  background-color: var(--cell-peer);
+}
+
+.box.sameNumber {
+  background-color: var(--cell-related);
+}
+
+.box.markRelated {
+  background-color: var(--cell-marked);
+}
+
+.box.selected {
+  background-color: var(--cell-selected);
+}
+
+.box.selected p {
+  color: var(--cell-selected-text);
+}
+
+.userValue {
+  color: var(--text-user);
 }
 
 .boxValue {
-  font-size: 42px;
+  color: var(--text);
+  font-size: 60cqw;
 }

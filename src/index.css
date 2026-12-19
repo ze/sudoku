@@ -1,3 +1,65 @@
+.iconCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  line-height: 1.1;
+}
+
+/* Palettes: light lives in :root; extra palettes are [data-theme="name"] blocks. */
+:root {
+  --bg: #e9eef6;
+  --surface: #f4f7fb;
+  --surface-border: #d8e0ec;
+  --surface-active: #e2e8f2;
+  --cell: #eef1f7;
+  --cell-hover: #c9d8f0;
+  --cell-related: #c9d8f0;
+  --cell-peer: #e2eaf6;
+  --cell-marked: #d7e6d0;
+  --cell-selected: #7fa9e3;
+  --cell-selected-text: #111827;
+  --wall: #b9c6da;
+  --frame: #1f2937;
+  --frame-solved: #5d9d33;
+  --text: #111827;
+  --text-user: #5b8bee;
+  --mark: #6b7a99;
+  --mark-active: #2f6fe0;
+  --accent: #2f6fe0;
+  --accent-text: #ffffff;
+  --invert-bg: #232a35;
+  --invert-text: #e9eef6;
+  --invert-active: #33405a;
+}
+
+[data-theme="dark"] {
+  --bg: #050608;
+  --surface: #1d1f22;
+  --surface-border: #34373b;
+  --surface-active: #26292e;
+  --cell: #16191c;
+  --cell-hover: #383c40;
+  --cell-related: #3a4756;
+  --cell-peer: #2e3134;
+  --cell-marked: #2e4135;
+  --cell-selected: #8ab0d6;
+  --cell-selected-text: #16191c;
+  --wall: #484b4f;
+  --frame: #e6ecf0;
+  --frame-solved: #6abf4b;
+  --text: #e7ecf0;
+  --text-user: #95c4f3;
+  --mark: #9b9fa3;
+  --mark-active: #95c4f3;
+  --accent: #95c4f3;
+  --accent-text: #16191c;
+  --invert-bg: #9cc8f5;
+  --invert-text: #16191c;
+  --invert-active: #8ab0d6;
+}
+
 html,
 body {
   height: 100%;
@@ -6,11 +68,18 @@ body {
   padding: 0;
 
   font-family: "IBM Plex Sans", system-ui, sans-serif;
+
+  background-color: var(--bg);
 }
 
 button,
 input {
   font-family: inherit;
+}
+
+/* taps fire immediately; no double-tap-zoom delay swallowing clicks */
+button {
+  touch-action: manipulation;
 }
 
 p {
@@ -36,4 +105,71 @@ button:focus {
   justify-content: space-evenly;
   align-items: center;
   flex-flow: row wrap;
+}
+
+/* narrow viewports (phone closed): stack, scroll, keep board fluid */
+.app-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  order: 2;
+}
+
+/* desktop: fixed control column so % widths ignore the timer chip's text */
+@media (min-width: 1024px) {
+  .app-side > :last-child {
+    width: 300px;
+  }
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  #root {
+    height: auto;
+    min-height: 100%;
+    box-sizing: border-box;
+    flex-flow: column nowrap;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 0 12px;
+  }
+
+  /* flatten the side wrapper so the stack reads header, board, controls */
+  .app-side {
+    display: contents;
+  }
+
+  .app-side > :first-child {
+    order: 0;
+  }
+
+  .app-side > :last-child {
+    order: 2;
+  }
+}
+
+/* phone landscape: board left full height, header + controls right column */
+@media (orientation: landscape) and (max-width: 1023px) {
+  #root {
+    display: grid;
+    grid-template-columns: auto minmax(240px, 1fr);
+    grid-template-areas: "board side";
+    align-items: start;
+    align-content: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    gap: 12px;
+  }
+
+  .app-side {
+    grid-area: side;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+
+  /* controls keep the fluid column width; only the header centers */
+  .app-side > :last-child {
+    align-self: stretch;
+  }
 }

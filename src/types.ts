@@ -5,8 +5,8 @@ export type SelectEvent =
 
 export type ValueEvent = { type: "set"; value: number } | { type: "clear" };
 
-export type BoxData = {
+export interface BoxData {
   marks: Set<number>;
   value?: number;
   isConfirmed: boolean;
-};
+}

@@ -1,20 +1,46 @@
 import Keyboard from "./Keyboard";
-import Clipboard from "./Clipboard";
-import type { BoxData, ValueEvent } from "../types";
+import type { ValueEvent } from "../types";
 import styles from "./Sidebar.module.css";
 
 interface SidebarProps {
   isRegular: boolean;
-  onSetRegular: (isRegular: boolean) => void;
+  onToggleRegular: () => void;
   onValue: (event: ValueEvent) => void;
-  getBox: (id: number) => BoxData;
+  onUndo: () => void;
+  canUndo: boolean;
+  onErase: () => void;
+  onHint: () => void;
+  onRedo: () => void;
+  canRedo: boolean;
+  onFillCandidates: () => void;
 }
 
-export default function Sidebar({ isRegular, onSetRegular, onValue, getBox }: SidebarProps) {
+export default function Sidebar({
+  isRegular,
+  onToggleRegular,
+  onValue,
+  onUndo,
+  canUndo,
+  onErase,
+  onHint,
+  onRedo,
+  canRedo,
+  onFillCandidates,
+}: SidebarProps) {
   return (
     <div className={styles.sidebar}>
-      <Keyboard isRegular={isRegular} onSetRegular={onSetRegular} onValue={onValue} />
-      <Clipboard getBox={getBox} />
+      <Keyboard
+        isRegular={isRegular}
+        onToggleRegular={onToggleRegular}
+        onValue={onValue}
+        onUndo={onUndo}
+        canUndo={canUndo}
+        onErase={onErase}
+        onHint={onHint}
+        onRedo={onRedo}
+        canRedo={canRedo}
+        onFillCandidates={onFillCandidates}
+      />
     </div>
   );
 }

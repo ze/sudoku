@@ -1,0 +1,63 @@
+/* doubled class: outrank mantine's runtime-injected .mantine-Modal-content */
+.content.content {
+  padding: 24px;
+  box-sizing: border-box;
+  /* narrow/short viewports (duo outer): cap to the viewport, scroll instead of clip */
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+}
+
+/* mantine wraps children in a body div: the column rhythm lives there */
+.content.content > :global(.mantine-Modal-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heading {
+  margin-bottom: 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mark);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.grid > button {
+  width: 100%;
+}
+
+.grid > .active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row .heading {
+  margin-bottom: 0;
+}
+
+.exportLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
